@@ -30,4 +30,60 @@
  */
 export function calculateShipping(weight, country, orderTotal) {
   // Your code here
+  let shipOrderPrice = 0;
+  if (weight <= 0 || orderTotal < 0) {
+    return -1;
+  }
+
+  if (country === "US") {
+    if (orderTotal > 50) {
+      shipOrderPrice = 0;
+      return shipOrderPrice;
+    }
+    if (weight <= 1) {
+      shipOrderPrice = 5;
+      return shipOrderPrice;
+    }
+
+    if (weight >= 2 && weight <= 5) {
+      shipOrderPrice = 10;
+      return shipOrderPrice;
+    }
+
+    if (weight > 5) {
+      shipOrderPrice = 15;
+      return shipOrderPrice;
+    }
+    if (weight > 5 && orderTotal > 50) {
+      shipOrderPrice = 0;
+      return shipOrderPrice;
+    }
+  }
+
+  if (country !== "US") {
+    if (orderTotal > 100) {
+      shipOrderPrice = 0;
+      return shipOrderPrice;
+    }
+    if (weight <= 1) {
+      shipOrderPrice = 15;
+
+      return shipOrderPrice;
+    }
+
+    if (weight >= 2 && weight <= 5) {
+      shipOrderPrice = 25;
+      return shipOrderPrice;
+    }
+
+    if (weight > 5) {
+      shipOrderPrice = 40;
+
+      return shipOrderPrice;
+    }
+  }
 }
+
+console.log(calculateShipping(0.4, "US", 54));
+
+console.log(calculateShipping(15, "US", 20));

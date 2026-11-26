@@ -23,4 +23,29 @@
  */
 export function getTrafficAction(color) {
   // Your code here
+
+  let caseSensitiveWord = color.toUpperCase();
+  switch (caseSensitiveWord) {
+    case "GREEN":
+      return "GO";
+      break;
+
+    case "YELLOW":
+      return "SLOW DOWN";
+      break;
+
+    case "RED":
+      return "STOP";
+      break;
+
+    case "FLASHING RED":
+      return "STOP AND PROCEED WITH CAUTION";
+      break;
+
+    default:
+      return "INVALID SIGNAL";
+      break;
+  }
 }
+
+console.log(getTrafficAction("green"));

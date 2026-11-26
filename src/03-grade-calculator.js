@@ -25,5 +25,56 @@
  * @returns {string} The letter grade or "INVALID"
  */
 export function calculateGrade(score, hasExtraCredit) {
-  // Your code here
+  // Your code herea
+  if (score < 0 || score > 100) {
+    return "INVALID";
+  }
+
+  let extraScore = 5;
+  let finalScore = score;
+
+  if (!hasExtraCredit) {
+    if (score >= 90 && score <= 100) {
+      return "A";
+    } else if (score >= 80 && score <= 89) {
+      return "B";
+    } else if (score >= 70 && score <= 79) {
+      return "C";
+    } else if (score >= 60 && score <= 69) {
+      return "D";
+    } else if (score >= 0 && score <= 59) {
+      return "F";
+    }
+  }
+
+  if (hasExtraCredit) {
+    let totalScore = finalScore + extraScore;
+    let cappedScore = Math.min(totalScore, 100);
+
+    if (cappedScore >= 90 && cappedScore <= 100) {
+      return "A";
+    } else if (cappedScore >= 80 && cappedScore <= 89) {
+      return "B";
+    } else if (cappedScore >= 70 && cappedScore <= 79) {
+      return "C";
+    } else if (cappedScore >= 60 && cappedScore <= 69) {
+      return "D";
+    } else if (cappedScore >= 0 && cappedScore <= 59) {
+      return "F";
+    }
+  }
 }
+
+console.log(calculateGrade(99, false));
+
+console.log(calculateGrade(89, false));
+
+console.log(calculateGrade(79, false));
+
+console.log(calculateGrade(69, false));
+
+console.log(calculateGrade(49, false));
+
+console.log(calculateGrade(89, true));
+
+console.log(calculateGrade(99, true));
